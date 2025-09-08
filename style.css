@@ -1,0 +1,59 @@
+:root {
+    --primary-color: #d5d7e4;
+    --secondary-color: #ffffff;
+    --tertiary-color: #3857f6;
+    --quaternary-color: #757575;
+}
+ 
+
+*,
+*::after,
+*::before{
+    box-sizing: border-box;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+img{
+    display: block;
+    width: 100%;
+}
+body{
+   background-color: rgba(252, 229, 200, 0.87);
+
+}
+
+#app{
+    background-color: rgba(252, 229, 200, 0.87);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 -50px -50px rgba(0,0,0,0.5);
+    margin-bottom: 200px;
+    
+}
+.border-radius{
+    border-radius: 10px;
+}
+.flex-rows{
+    display: flex;
+    justify-content: space-between;
+}
+
+.cursor-pointer{
+    cursor: pointer;
+}
+.flex-colum {
+    display: flex;
+    flex-direction:  column;
+}
+.flex-col{
+     display: flex;
+    flex-direction:  column;
+    gap: 6px;
+
+}

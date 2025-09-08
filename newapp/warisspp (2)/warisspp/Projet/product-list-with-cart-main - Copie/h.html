@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desserts Shop</title>
+    <style>
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Red Hat Text', sans-serif;
+            background-color: #F8F4F1;
+            color: #333;
+            padding: 20px;
+        }
+        
+        h1, h2, h3 {
+            color: #D14A27;
+        }
+        
+        /* Layout principal */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        @media (min-width: 768px) {
+            .main-container {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+        }
+        
+        /* Section des desserts */
+        .desserts-section {
+            flex: 1;
+        }
+        
+        .desserts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        @media (min-width: 500px) {
+            .desserts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1017px) {
+            .desserts-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Carte de dessert */
+        .dessert-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: relative;
+            padding-bottom: 60px;
+        }
+        
+        .dessert-image-container {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .dessert-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .dessert-card:hover .dessert-img {
+            transform: scale(1.03);
+        }
+        
+        .dessert-info {
+            padding: 15px;
+        }
+        
+        .dessert-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        
+        .dessert-desc {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .dessert-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #D14A27;
+        }
+        
+        /* Boutons */
+        .btn-container {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            padding: 0 15px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .add-to-cart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #DDD;
+            border-radius: 20px;
+            padding: 8px 15px;
+            width: 160px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .add-to-cart:hover {
+            background: #F5F5F5;
+            border-color: #CCC;
+        }
+        
+        .quantity-controls {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            width: 160px;
+            background: white;
+            border: 1px solid #DDD;
+            border-radius: 20px;
+            padding: 8px 15px;
+        }
+        
+        .quantity-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0 5px;
+            font-size: 16px;
+            color: #D14A27;
+            font-weight: bold;
+        }
+        
+        .quantity-value {
+            font-weight: 600;
+        }
+        
+        .cart-icon {
+            width: 16px;
+            margin-right: 8px;
+        }
+        
+        /* Panier */
+        .cart-section {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        @media (min-width: 768px) {
+            .cart-section {
+                width: 320px;
+                position: sticky;
+                top: 20px;
+            }
+        }
+        
+        .cart-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .empty-cart-img {
+            width: 100px;
+            opacity: 0.3;
+            margin-bottom: 15px;
+        }
+        
+        .empty-cart-text {
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .cart-items {
+            display: none;
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #EEE;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .cart-item-details {
+            display: flex;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .cart-item-quantity {
+            color: #D14A27;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        
+        .cart-item-price {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            margin-left: 10px;
+        }
+        
+        .remove-icon {
+            width: 12px;
+            opacity: 0.5;
+            transition: opacity 0.2s ease;
+        }
+        
+        .remove-item:hover .remove-icon {
+            opacity: 1;
+        }
+        
+        .order-summary {
+            display: none;
+        }
+        
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        
+        .delivery-note {
+            background: #F0EDE8;
+            border-radius: 6px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+        
+        .neutral-icon {
+            width: 16px;
+            margin-right: 8px;
+        }
+        
+        .confirm-btn {
+            background: #D14A27;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 12px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .confirm-btn:hover {
+            background: #B54123;
+        }
+        
+        /* Confirmation */
+        .confirmation-section {
+            display: none;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .confirmation-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .confirmation-message {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .order-details {
+            text-align: left;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .order-total-confirm {
+            font-weight: 600;
+            border-top: 1px solid #EEE;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        
+        .new-order-btn {
+            background: #D14A27;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .new-order-btn:hover {
+            background: #B54123;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <section class="desserts-section">
+            <h1>Desserts</h1>
+            <div class="desserts-grid">
+                <!-- Waffle -->
+                <div class="dessert-card" data-id="1">
+                    <div class="dessert-image-container">
+                        <img src="./assets/images/image-waffle-mobile.jpg" alt="Waffle" class="dessert-img">
+                    </div>
+                    <div class="dessert-info">
+                        <p class="dessert-name">Waffle</p>
+                        <p class="dessert-desc">With Berries Waffle</p>
+                        <p class="dessert-price">$6.50</p>
+                    </div>
+                    <div class="btn-container">
+                        <button class="add-to-cart">
+                            <img src="./assets/images/icon-add-to-cart.svg" alt="Cart" class="cart-icon">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrement">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn increment">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crème Brûlée -->
+                <div class="dessert-card" data-id="2">
+                    <div class="dessert-image-container">
+                        <img src="./assets/images/image-creme-brulee-mobile.jpg" alt="Crème Brûlée" class="dessert-img">
+                    </div>
+                    <div class="dessert-info">
+                        <p class="dessert-name">Crème Brûlée</p>
+                        <p class="dessert-desc">Vanilla Bean Crème Brûlée</p>
+                        <p class="dessert-price">$7.00</p>
+                    </div>
+                    <div class="btn-container">
+                        <button class="add-to-cart">
+                            <img src="./assets/images/icon-add-to-cart.svg" alt="Cart" class="cart-icon">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrement">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn increment">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Macaron -->
+                <div class="dessert-card" data-id="3">
+                    <div class="dessert-image-container">
+                        <img src="./assets/images/image-macaron-mobile.jpg" alt="Macaron" class="dessert-img">
+                    </div>
+                    <div class="dessert-info">
+                        <p class="dessert-name">Macaron</p>
+                        <p class="dessert-desc">Macaron Mix of Five</p>
+                        <p class="dessert-price">$8.00</p>
+                    </div>
+                    <div class="btn-container">
+                        <button class="add-to-cart">
+                            <img src="./assets/images/icon-add-to-cart.svg" alt="Cart" class="cart-icon">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrement">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn increment">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tiramisu -->
+                <div class="dessert-card" data-id="4">
+                    <div class="dessert-image-container">
+                        <img src="./assets/images/image-tiramisu-mobile.jpg" alt="Tiramisu" class="dessert-img">
+                    </div>
+                    <div class="dessert-info">
+                        <p class="dessert-name">Tiramisu</p>
+                        <p class="dessert-desc">Classic Tiramisu</p>
+                        <p class="dessert-price">$5.50</p>
+                    </div>
+                    <div class="btn-container">
+                        <button class="add-to-cart">
+                            <img src="./assets/images/icon-add-to-cart.svg" alt="Cart" class="cart-icon">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrement">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn increment">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baklava -->
+                <div class="dessert-card" data-id="5">
+                    <div class="dessert-image-container">
+                        <img src="./assets/images/image-baklava-mobile.jpg" alt="Baklava" class="dessert-img">
+                    </div>
+                    <div class="dessert-info">
+                        <p class="dessert-name">Baklava</p>
+                        <p class="dessert-desc">Pistachio Baklava</p>
+                        <p class="dessert-price">$4.00</p>
+                    </div>
+                    <div class="btn-container">
+                        <button class="add-to-cart">
+                            <img src="./assets/images/icon-add-to-cart.svg" alt="Cart" class="cart-icon">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrement">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn increment">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pie -->
+                <div class="dessert-card" data-id="6">
+                    <div class="dessert-image-container">
+                        <img src="./assets/images/image-meringue-mobile.jpg" alt="Pie" class="dessert-img">
+                    </div>
+                    <div class="dessert-info">
+                        <p class="dessert-name">Pie</p>
+                        <p class="dessert-desc">Lemon Meringue Pie</p>
+                        <p class="dessert-price">$5.00</p>
+                    </div>
+                    <div class="btn-container">
+                        <button class="add-to-cart">
+                            <img src="./assets/images/icon-add-to-cart.svg" alt="Cart" class="cart-icon">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrement">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn increment">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cake -->
+                <div class="dessert-card" data-id="7">
+                    <div class="dessert-image-container">
+                        <img src="./assets/images/image-cake-mobile.jpg" alt="Cake" class="dessert-img">
+                    </div>
+                    <div class="dessert-info">
+                        <p class="dessert-name">Cake</p>
+                        <p class="dessert-desc">Red Velvet Cake</p>
+                        <p class="dessert-price">$4.50</p>
+                    </div>
+                    <div class="btn-container">
+                        <button class="add-to-cart">
+                            <img src="./assets/images/icon-add-to-cart.svg" alt="Cart" class="cart-icon">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrement">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn increment">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brownie -->
+                <div class="dessert-card" data-id="8">
+                    <div class="dessert-image-container">
+                        <img src="./assets/images/image-brownie-mobile.jpg" alt="Brownie" class="dessert-img">
+                    </div>
+                    <div class="dessert-info">
+                        <p class="dessert-name">Brownie</p>
+                        <p class="dessert-desc">Salted Caramel Brownie</p>
+                        <p class="dessert-price">$5.50</p>
+                    </div>
+                    <div class="btn-container">
+                        <button class="add-to-cart">
+                            <img src="./assets/images/icon-add-to-cart.svg" alt="Cart" class="cart-icon">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrement">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn increment">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panna Cotta -->
+                <div class="dessert-card" data-id="9">
+                    <div class="dessert-image-container">
+                        <img src="./assets/images/image-panna-cotta-mobile.jpg" alt="Panna Cotta" class="dessert-img">
+                    </div>
+                    <div class="dessert-info">
+                        <p class="dessert-name">Panna Cotta</p>
+                        <p class="dessert-desc">Vanilla Panna Cotta</p>
+                        <p class="dessert-price">$6.50</p>
+                    </div>
+                    <div class="btn-container">
+                        <button class="add-to-cart">
+                            <img src="./assets/images/icon-add-to-cart.svg" alt="Cart" class="cart-icon">
+                            Add to Cart
+                        </button>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrement">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn increment">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Panier -->
+        <section class="cart-section">
+            <h2 class="cart-title">Your Cart (0)</h2>
+            <div class="cart-empty">
+                <img src="./assets/images/illustration-empty-cart.svg" alt="Empty cart" class="empty-cart-img">
+                <p class="empty-cart-text">Your added items will appear here</p>
+            </div>
+            <div class="cart-items">
+                <!-- Les éléments du panier seront ajoutés ici dynamiquement -->
+            </div>
+            <div class="order-summary">
+                <div class="order-total">
+                    <p>Order Total</p>
+                    <span>$0.00</span>
+                </div>
+                <div class="delivery-note">
+                    <img src="./assets/images/icon-carbon-neutral.svg" alt="Carbon neutral" class="neutral-icon">
+                    <p>This is a <strong>carbon-neutral</strong> delivery</p>
+                </div>
+                <button class="confirm-btn">Confirm Order</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Section Confirmation -->
+    <section class="confirmation-section">
+        <div>
+            <h2 class="confirmation-title">Order Confirmed</h2>
+            <p class="confirmation-message">We hope you enjoy your food!</p>
+        </div>
+        <div class="order-details">
+            <!-- Les éléments confirmés seront ajoutés ici dynamiquement -->
+        </div>
+        <button class="new-order-btn">Start New Order</button>
+    </section>
+
+    <script>
+        // Données des desserts
+        const desserts = [
+            { id: 1, name: "Waffle", desc: "With Berries Waffle", price: 6.50 },
+            { id: 2, name: "Crème Brûlée", desc: "Vanilla Bean Crème Brûlée", price: 7.00 },
+            { id: 3, name: "Macaron", desc: "Macaron Mix of Five", price: 8.00 },
+            { id: 4, name: "Tiramisu", desc: "Classic Tiramisu", price: 5.50 },
+            { id: 5, name: "Baklava", desc: "Pistachio Baklava", price: 4.00 },
+            { id: 6, name: "Pie", desc: "Lemon Meringue Pie", price: 5.00 },
+            { id: 7, name: "Cake", desc: "Red Velvet Cake", price: 4.50 },
+            { id: 8, name: "Brownie", desc: "Salted Caramel Brownie", price: 5.50 },
+            { id: 9, name: "Panna Cotta", desc: "Vanilla Panna Cotta", price: 6.50 }
+        ];
+
+        // État du panier
+        let cart = [];
+
+        // Éléments DOM
+        const mainContainer = document.querySelector('.main-container');
+        const confirmationSection = document.querySelector('.confirmation-section');
+        const cartTitle = document.querySelector('.cart-title');
+        const cartEmpty = document.querySelector('.cart-empty');
+        const cartItems = document.querySelector('.cart-items');
+        const orderSummary = document.querySelector('.order-summary');
+        const orderTotal = document.querySelector('.order-total span');
+        const orderDetails = document.querySelector('.order-details');
+        const newOrderBtn = document.querySelector('.new-order-btn');
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            // Gestion des boutons "Add to Cart"
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const card = e.target.closest('.dessert-card');
+                    const id = parseInt(card.dataset.id);
+                    addToCart(id);
+                    updateCartUI();
+                    updateButtonState(card, true);
+                });
+            });
+
+            // Gestion du bouton "Confirm Order"
+            document.querySelector('.confirm-btn')?.addEventListener('click', confirmOrder);
+
+            // Gestion du bouton "Start New Order"
+            newOrderBtn.addEventListener('click', startNewOrder);
+        });
+
+        // Ajouter un article au panier
+        function addToCart(id) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                const dessert = desserts.find(d => d.id === id);
+                cart.push({ ...dessert, quantity: 1 });
+            }
+        }
+
+        // Mettre à jour l'interface du panier
+        function updateCartUI() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartTitle.textContent = `Your Cart (${totalItems})`;
+
+            if (totalItems === 0) {
+                cartEmpty.style.display = 'block';
+                cartItems.style.display = 'none';
+                orderSummary.style.display = 'none';
+            } else {
+                cartEmpty.style.display = 'none';
+                cartItems.style.display = 'block';
+                orderSummary.style.display = 'block';
+
+                // Vider et recréer les éléments du panier
+                cartItems.innerHTML = '';
+                cart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'cart-item';
+                    itemElement.innerHTML = `
+                        <div class="cart-item-info">
+                            <p class="cart-item-name">${item.name}</p>
+                            <div class="cart-item-details">
+                                <span class="cart-item-quantity">${item.quantity}x</span>
+                                <span>@$${item.price.toFixed(2)}</span>
+                                <span class="cart-item-price">$${(item.quantity * item.price).toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}">
+                            <img src="./assets/images/icon-remove-item.svg" alt="Remove" class="remove-icon">
+                        </button>
+                    `;
+                    cartItems.appendChild(itemElement);
+                });
+
+                // Calculer le total
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                orderTotal.textContent = `$${total.toFixed(2)}`;
+
+                // Ajouter les écouteurs d'événements pour la suppression
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = parseInt(e.currentTarget.dataset.id);
+                        removeFromCart(id);
+                        updateCartUI();
+                        
+                        // Mettre à jour le bouton correspondant
+                        const card = document.querySelector(`.dessert-card[data-id="${id}"]`);
+                        updateButtonState(card, false);
+                    });
+                });
+            }
+        }
+
+        // Retirer un article du panier
+        function removeFromCart(id) {
+            const index = cart.findIndex(item => item.id === id);
+            if (index !== -1) {
+                cart.splice(index, 1);
+            }
+        }
+
+        // Confirmer la commande
+        function confirmOrder() {
+            mainContainer.style.display = 'none';
+            confirmationSection.style.display = 'block';
+
+            // Afficher les détails de la commande
+            orderDetails.innerHTML = '';
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'order-item';
+                itemElement.innerHTML = `
+                    <span>${item.name} ${item.quantity}x @$${item.price.toFixed(2)}</span>
+                    <span>$${(item.quantity * item.price).toFixed(2)}</span>
+                `;
+                orderDetails.appendChild(itemElement);
+            });
+
+            // Ajouter le total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const totalElement = document.createElement('div');
+            totalElement.className = 'order-item order-total-confirm';
+            totalElement.innerHTML = `
+                <span>Order Total</span>
+                <span>$${total.toFixed(2)}</span>
+            `;
+            orderDetails.appendChild(totalElement);
+        }
+
+        // Commencer une nouvelle commande
+        function startNewOrder() {
+            confirmationSection.style.display = 'none';
+            mainContainer.style.display = 'flex';
+            cart = [];
+            updateCartUI();
+            
+            // Réinitialiser tous les boutons
+            document.querySelectorAll('.dessert-card').forEach(card => {
+                updateButtonState(card, false);
+            });
+        }
+
+        // Mettre à jour l'état des boutons (normal ou avec quantité)
+        function updateButtonState(card, isInCart) {
+            const addBtn = card.querySelector('.add-to-cart');
+            const quantityControls = card.querySelector('.quantity-controls');
+            
+            if (isInCart) {
+                addBtn.style.display = 'none';
+                quantityControls.style.display = 'flex';
+                
+                // Mettre à jour la quantité affichée
+                const id = parseInt(card.dataset.id);
+                const cartItem = cart.find(item => item.id === id);
+                if (cartItem) {
+                    card.querySelector('.quantity-value').textContent = cartItem.quantity;
+                }
+                
+                // Gestion des boutons +/-
+                card.querySelector('.decrement').addEventListener('click', () => {
+                    const id = parseInt(card.dataset.id);
+                    const item = cart.find(item => item.id === id);
+                    if (item && item.quantity > 1) {
+                        item.quantity -= 1;
+                        updateCartUI();
+                        card.querySelector('.quantity-value').textContent = item.quantity;
+                    } else {
+                        removeFromCart(id);
+                        updateCartUI();
+                        updateButtonState(card, false);
+                    }
+                });
+                
+                card.querySelector('.increment').addEventListener('click', () => {
+                    const id = parseInt(card.dataset.id);
+                    const item = cart.find(item => item.id === id);
+                    if (item) {
+                        item.quantity += 1;
+                        updateCartUI();
+                        card.querySelector('.quantity-value').textContent = item.quantity;
+                    }
+                });
+            } else {
+                addBtn.style.display = 'flex';
+                quantityControls.style.display = 'none';
+            }
+        }
+
+        // Gestion des images responsives
+        function updateImagesForViewport() {
+            const width = window.innerWidth;
+            const suffix = width >= 1017 ? 'desktop' : width >= 500 ? 'tablet' : 'mobile';
+            
+            document.querySelectorAll('.dessert-img').forEach(img => {
+                const alt = img.alt.toLowerCase().replace(/[^a-z]/g, '-');
+                img.src = `./assets/images/image-${alt}-${suffix}.jpg`;
+            });
+        }
+
+        // Initialiser et surveiller les changements de taille
+        updateImagesForViewport();
+        window.addEventListener('resize', updateImagesForViewport);
+    </script>
+</body>
+</html>

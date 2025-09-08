@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="https://fonts.google.com/specimen/Red+Hat+Text">
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      
+body{
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0;
+    background-color:hsl(24, 26%, 96%);
+}
+
+.firstsection {
+    padding: 2rem;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.nom {
+    font-weight: 600;
+    margin-bottom: -0.3rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 3rem;
+    padding-bottom: 2rem;
+}
+
+.container {
+    /* border: 2px solid ; */
+    line-height: 0.5rem;
+    margin-bottom: 2rem;
+    line-height: 15px;
+    
+}
+
+img {
+    width: 100%;
+    border-radius: 0.5rem;
+}
+
+.gateau {
+    margin-block: 10px;
+    padding-inline: 5px;
+    /* border: 2px solid red; */
+}
+
+.cart {
+    width: 1rem;
+    margin-inline: 0.5rem;
+    /* border: 2px solid red; */
+}
+
+.add {
+    display: flex;
+    background-color: #fff;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    height: 37px;
+    border: 1px solid rgba(128, 128, 128, 0.575);
+    border-radius: 2rem;
+    position: relative;
+    bottom: 15px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 550;
+    transition:  1s;
+}
+.add:hover{
+    color: red;
+    background-color: rgb(230, 187, 187);
+    box-shadow: 0px 0px 5px;
+    border: 1px solid red;
+}
+.item {
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+}
+
+button {
+    padding-block: 0.3rem;
+}
+
+.nomg {
+    color: grey;
+    margin-bottom: -0.4rem;
+    margin-top: -0.3rem;
+}
+
+.prix {
+    color: hsl(14, 86%, 42%);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.commande {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    padding: 0.1rem 1rem;
+    text-align: center;
+    
+    
+    /* border: 2px solid ; */
+}
+.title{
+margin-bottom: -1rem;
+}
+
+.empty {
+    width: 35%;
+}
+
+.commande p {
+    text-align: center;
+    color: grey;
+}
+
+h2 {
+    color: hsl(14, 86%, 42%) ;
+    font-size: 1.5rem;
+    text-align: start;
+    font-weight: 800;
+}
+
+@media screen and (min-width: 500px) {
+    .firstsection {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+      .container {
+        /* border: 2px solid ; */
+        width: 60%;
+    }
+
+    .containerg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        /* border: 2px solid red; */
+    }
+
+    .item {
+        width: 100%;
+    }
+
+    .add {
+        text-wrap: nowrap;
+    }
+    .cart {
+    width: 1rem;
+    margin-inline: 0.5rem;
+    /* border: 2px solid red; */
+}
+    .commande {
+        height: 30%;
+        width: 25%;
+        margin-top: 3%;
+    }
+
+    .imgg1 {
+        content: url(../assets/images/image-waffle-tablet.jpg);
+    }
+
+    .imgg2 {
+        content: url(../assets/images/image-creme-brulee-tablet.jpg);
+    }
+
+    .imgg3 {
+        content: url(../assets/images/image-macaron-tablet.jpg);
+    }
+
+    .imgg4 {
+        content: url(../assets/images/image-tiramisu-tablet.jpg);
+    }
+
+    .imgg5 {
+        content: url(../assets/images/image-baklava-tablet.jpg);
+    }
+
+    .imgg6 {
+        content: url(../assets/images/image-meringue-tablet.jpg);
+    }
+
+    .imgg7 {
+        content: url(../assets/images/image-cake-tablet.jpg);
+    }
+
+    .imgg8 {
+        content: url(../assets/images/image-cake-tablet.jpg);
+    }
+
+    .imgg9 {
+        content: url(../assets/images/image-panna-cotta-tablet.jpg);
+    }
+    
+}
+
+
+@media screen and (min-width: 1017px) {
+
+    .firstsection {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .container {
+        /* border: 2px solid ; */
+        width: 60%;
+    }
+
+    .containerg {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        /* border: 2px solid red; */
+    }
+
+    .item {
+        width: 100%;
+    }
+
+    .add {
+        width: 60%;
+        text-wrap: nowrap;
+    }
+
+    .commande {
+       
+        width: 27%;
+    }
+     
+    .imgg1 {
+        content: url(../assets/images/image-waffle-desktop.jpg);
+    }
+
+    .imgg2 {
+        content: url(../assets/images/image-creme-brulee-desktop.jpg);
+    }
+
+    .imgg3 {
+        content: url(../assets/images/image-macaron-desktop.jpg);
+    }
+
+    .imgg4 {
+        content: url(../assets/images/image-tiramisu-desktop.jpg);
+    }
+
+    .imgg5 {
+        content: url(../assets/images/image-baklava-desktop.jpg);
+    }
+
+    .imgg6 {
+        content: url(../assets/images/image-meringue-desktop.jpg);
+    }
+
+    .imgg7 {
+        content: url(../assets/images/image-cake-desktop.jpg);
+    }
+
+    .imgg8 {
+        content: url(../assets/images/image-brownie-desktop.jpg);
+    }
+
+    .imgg9 {
+        content: url(../assets/images/image-panna-cotta-desktop.jpg);
+    }
+}
+    </style>
+  </head>
+  <body>
+    <section class="firstsection">
+      <div class="container">
+        <h1 class="title">Desserts</h1>
+        <div class="containerg">
+          
+                  <div class="gateau walfe">
+                    <div class="item">
+                      <img src="./assets/images/image-waffle-mobile.jpg" alt="waffle-image" class="imgg1" />
+                      <button class="add"><img src="./assets/images/icon-add-to-cart.svg" class="cart" alt="">Add to Cart</button>
+                      <button class="add" style="display: none;"><img src="./assets/images/icon-decrement-quantity.svg" class="cart" alt="">1<img src="./assets/images/icon-increment-quantity.svg" class="cart" alt=""></button>
+                    </div>
+                    <p class="nomg">Waffle </p>
+                    <p class="nom">With Berries Waffle</p>
+                    <p class="prix">$6.50</p>
+                  </div>
+                  <div class="gateau vanilla">
+                    <div class="item">
+                      <img   src="./assets/images/image-creme-brulee-mobile.jpg" alt="Crème Brûlée" class="imgg2" />
+                      <button class="add"><img src="./assets/images/icon-add-to-cart.svg" class="cart" alt="">Add to Cart</button>
+                      <button class="add" style="display: none;"><img src="./assets/images/icon-decrement-quantity.svg" class="cart" alt="">1<img src="./assets/images/icon-increment-quantity.svg" class="cart" alt=""></button>
+                    </div>
+                    <p class="nomg">Crème Brûlée </p>
+                    <p class="nom">Vanilla Bean Crème Brûlée</p>
+                    <p class="prix">$7.00</p>
+                  </div>
+                  <div class="gateau macaron">
+                    <div class="item">
+                      <img    src="./assets/images/image-macaron-mobile.jpg" alt="Macaron"   class="imgg3"/>
+                      <button class="add"><img src="../assets/images/icon-add-to-cart.svg" class="cart" alt="">Add to Cart</button>
+                      <button class="add" style="display: none;"><img src="./assets/images/icon-decrement-quantity.svg" class="cart" alt="">1<img src="./assets/images/icon-increment-quantity.svg" class="cart" alt=""></button>
+                    </div>
+                    <p class="nomg">Macaron</p>
+                    <p class="nom">Macaron Mix of Five</p>
+                    <p class="prix">$8.00</p>
+                  </div>
+                  <div class="gateau tiramisu">
+                    <div class="item">
+                      <img src="./assets/images/image-tiramisu-mobile.jpg" alt="tiramisu" class="imgg4"/>
+                      <button class="add"><img src="../assets/images/icon-add-to-cart.svg" class="cart" alt="">Add to Cart</button>
+                      <button class="add" style="display: none;"><img src="./assets/images/icon-decrement-quantity.svg" class="cart" alt="">1<img src="./assets/images/icon-increment-quantity.svg" class="cart" alt=""></button>
+                    </div>
+                    <p class="nomg">Tiramisu </p>
+                    <p class="nom">Classic Tiramisu</p>
+                    <p class="prix">$5.50</p>
+                  </div>
+                  <div class="gateau baklava">
+                    <div class="item">
+                      <img src="./assets/images/image-baklava-mobile.jpg" alt="Baklava" class="imgg5" />
+                      <button class="add"><img src="../assets/images/icon-add-to-cart.svg" class="cart" alt="">Add to Cart</button>
+                      <button class="add" style="display: none;"><img src="./assets/images/icon-decrement-quantity.svg" class="cart" alt="">1<img src="./assets/images/icon-increment-quantity.svg" class="cart" alt=""></button>
+                    </div>
+                    <p class="nomg"> Baklava</p>
+                    <p class="nom">Pistachio Baklava</p>
+                    <p class="prix"> $4.00</p>
+                  </div>
+                  <div class="gateau meringue">
+                    <div class="item">
+                      <img
+                        src="./assets/images/image-meringue-mobile.jpg"
+                        alt="Meringue"
+                        class="imgg6"
+                      />
+                      <button class="add"><img src="./assets/images/icon-add-to-cart.svg" class="cart" alt="">Add to Cart</button>
+                      <button class="add" style="display: none;"><img src="./assets/images/icon-decrement-quantity.svg" class="cart" alt="">1<img src="./assets/images/icon-increment-quantity.svg" class="cart" alt=""></button>
+                    </div>
+                    <p class="nomg"> Pie </p>
+                    <p class="nom">Lemon Meringue Pie</p>
+                    <p class="prix">$5.00</p>
+                  </div>
+                  <div class="gateau cake">
+                    <div class="item">
+                      <img src="./assets/images/image-cake-mobile.jpg" alt="Cake" class="imgg7" />
+                      <button class="add"><img src="../assets/images/icon-add-to-cart.svg" class="cart" alt="">Add to Cart</button>
+                      <button class="add" style="display: none;"><img src="./assets/images/icon-decrement-quantity.svg" class="cart" alt="">1<img src="./assets/images/icon-increment-quantity.svg" class="cart" alt=""></button>
+                    </div>
+                    <p class="nomg"> Cake </p>
+                    <p class="nom">Velvet Cake</p>
+                    <p class="prix">$4.50</p>
+                  </div>
+                  <div class="gateau velvet">
+                    <div class="item">
+                      <img src="./assets/images/image-brownie-mobile.jpg" alt="" class="imgg8" />
+                      <button class="add"><img src="../assets/images/icon-add-to-cart.svg" class="cart" alt="">Add to Cart</button>
+                      <button class="add" style="display: none;"><img src="./assets/images/icon-decrement-quantity.svg" class="cart" alt="">1<img src="./assets/images/icon-increment-quantity.svg" class="cart" alt=""></button>
+                    </div>
+                    <p class="nomg"> Brownie </p>
+                    <p class="nom">Salted Caramel Brownie</p>
+                    <p class="prix">$4.50</p>
+                  </div>
+                  <div class="gateau velvet">
+                    <div class="item">
+                      <img src="./assets/images/image-panna-cotta-mobile.jpg" alt="Cotta" class="imgg9"/>
+                      <button class="add"><img src="./assets/images/icon-add-to-cart.svg" class="cart" alt="">Add to Cart</button>
+                      <button class="add" style="display: none;"><img src="./assets/images/icon-decrement-quantity.svg" class="cart" alt="">1<img src="./assets/images/icon-increment-quantity.svg" class="cart" alt=""></button>
+                      
+                    </div>
+                    <p class="nomg"> Panna Cotta </p>
+                    <p class="nom">Vanilla Panna Cotta</p>
+                    <p class="prix">$6.50</p>
+                  </div>
+
+        </div>
+      </div>
+      <div class="commande">
+        <h2 class="title2">Your Cart (0)</h2>
+        <img src="./assets/images/illustration-empty-cart.svg" alt="empty" class="empty">
+        <p style="color: rgb(92, 89, 87); font-weight: 500;">Your added items will appear here</p>
+      </div>
+    </section>
+    <section class="Validation" style="display: none;">
+        <div>
+            <h2>Order Confirmed</h2>
+            <p>We hope you enjoy your food!</p>
+        </div>
+        <div>
+
+        </div>
+        <button class="start">Start New Order</button>
+    </section>
+    <script src="./index.js"></script>
+
+  </body>
+</html>
